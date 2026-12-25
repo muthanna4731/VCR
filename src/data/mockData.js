@@ -157,6 +157,19 @@ export function formatPrice(amount) {
   return amount.toLocaleString('en-IN')
 }
 
+// Price text for a plot, or '' when no price is set (0 = not shown).
+export function plotPriceLabel({ totalPrice, pricePerSqft }) {
+  const total = totalPrice > 0 ? `₹${formatPrice(totalPrice)}` : ''
+  const rate = pricePerSqft > 0 ? `₹${formatPricePerSqft(pricePerSqft)}` : ''
+  return total && rate ? `${total} (${rate})` : total || rate
+}
+
+// Lowest price per sq ft, ignoring plots with no price set. 0 when none has one.
+export function lowestPrice(prices) {
+  const set = prices.filter(p => p > 0)
+  return set.length ? Math.min(...set) : 0
+}
+
 export function formatPricePerSqft(price) {
   return `${price.toLocaleString('en-IN')}/sqft`
 }

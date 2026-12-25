@@ -5,7 +5,7 @@ import { STATUS_LABELS, AMENITY_LABELS } from '../../data/mockData'
 import { runSupabaseMutation, runSupabaseRequest } from '../../lib/supabaseRequest'
 
 const STATUSES = ['available', 'negotiation', 'booked', 'sold', 'blocked']
-const FACINGS = ['North', 'East', 'South', 'West']
+const FACINGS = ['North', 'North-East', 'East', 'South-East', 'South', 'South-West', 'West', 'North-West']
 const ALL_AMENITIES = Object.keys(AMENITY_LABELS)
 
 function mapPlot(row) {

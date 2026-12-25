@@ -122,7 +122,7 @@ export default function OverlayEditor() {
   const [plotForms, setPlotForms] = useState({})
   // Each entry: { plotNumber, dimensions, dimensionSqft, facing, status, pricePerSqft, cornerPlot, roadWidth }
 
-  const FACINGS = ['North', 'East', 'South', 'West']
+  const FACINGS = ['North', 'North-East', 'East', 'South-East', 'South', 'South-West', 'West', 'North-West']
   const STATUSES_LIST = ['available', 'negotiation', 'booked', 'sold', 'blocked']
 
   /* Selected overlay (info panel) */

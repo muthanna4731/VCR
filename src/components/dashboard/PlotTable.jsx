@@ -9,7 +9,7 @@ const MAP_MAX_ZOOM = 4
 const MAP_ZOOM_STEP = 1.3
 
 const STATUSES = ['available', 'negotiation', 'booked', 'sold', 'blocked']
-const FACINGS = ['North', 'East', 'South', 'West']
+const FACINGS = ['North', 'North-East', 'East', 'South-East', 'South', 'South-West', 'West', 'North-West']
 
 function mapPlot(row) {
   return {

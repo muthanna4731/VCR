@@ -1,11 +1,12 @@
 import { useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { STATUS_COLORS, STATUS_LABELS, AMENITY_LABELS, formatPrice, formatPricePerSqft } from '../../data/mockData'
+import { STATUS_COLORS, STATUS_LABELS, AMENITY_LABELS, plotPriceLabel } from '../../data/mockData'
 import EnquiryForm from './EnquiryForm'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 export default function PlotDetailModal({ plot, layoutName, cityName, onClose }) {
+  const priceLabel = plotPriceLabel(plot)
   const contentRef = useRef(null)
   const previousFocusRef = useRef(null)
 
@@ -105,12 +106,12 @@ export default function PlotDetailModal({ plot, layoutName, cityName, onClose })
               <span className="prop-modal-detail-value">{plot.cornerPlot ? 'Yes' : 'No'}</span>
             </div>
 
-            <div className="prop-modal-detail">
-              <span className="prop-modal-detail-label">Price</span>
-              <span className="prop-modal-detail-value prop-price">
-                &#8377;{formatPrice(plot.totalPrice)} (&#8377;{formatPricePerSqft(plot.pricePerSqft)})
-              </span>
-            </div>
+            {priceLabel && (
+              <div className="prop-modal-detail">
+                <span className="prop-modal-detail-label">Price</span>
+                <span className="prop-modal-detail-value prop-price">{priceLabel}</span>
+              </div>
+            )}
           </div>
 
           {plot.amenities.length > 0 && (

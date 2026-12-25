@@ -123,7 +123,7 @@ export default function AdminOverviewPage() {
             { label: 'Load admin layouts overview' }
           ),
           runSupabaseRequest(
-            () => supabase.from('plots').select('id, status, price_per_sqft'),
+            () => supabase.from('plots').select('id, status, price_per_sqft, site_layouts(slug)'),
             { label: 'Load admin plots overview' }
           ),
           runSupabaseRequest(
@@ -142,8 +142,10 @@ export default function AdminOverviewPage() {
 
         if (cancelled) return
 
-        const layouts      = layoutsRes.data ?? []
-        const plots        = plotsRes.data ?? []
+        // Replaced plans are kept only for buyer records: not current stock.
+        const isOldPlan    = (layout) => layout?.slug?.endsWith('-old-plan') ?? false
+        const layouts      = (layoutsRes.data ?? []).filter(l => !isOldPlan(l))
+        const plots        = (plotsRes.data ?? []).filter(p => !isOldPlan(p.site_layouts))
         const enquiries      = enquiriesRes.data ?? []
         const installments   = plansRes.data ?? []
 

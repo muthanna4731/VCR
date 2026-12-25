@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import { getCachedQuery } from '../lib/queryCache'
 import { runSupabaseRequest } from '../lib/supabaseRequest'
+import { lowestPrice } from '../data/mockData'
 
 function mapCity(row) {
   return {
@@ -30,7 +31,7 @@ function mapLayout(row) {
 
 function computeStats(plots) {
   const available = plots.filter(p => p.status === 'available').length
-  const minPrice = plots.length > 0 ? Math.min(...plots.map(p => p.price_per_sqft)) : 0
+  const minPrice = lowestPrice(plots.map(p => p.price_per_sqft))
   return { total: plots.length, available, minPrice }
 }
 

@@ -155,7 +155,7 @@ export default function BuyerPlotPage() {
               <span className="buyer-plot-value">{plot.corner_plot ? 'Yes' : 'No'}</span>
             </div>
           )}
-          {plot.price_per_sqft && (
+          {plot.price_per_sqft > 0 && (
             <div className="buyer-plot-field">
               <span className="buyer-plot-label">Price / sqft</span>
               <span className="buyer-plot-value">{formatCurrency(plot.price_per_sqft)}</span>

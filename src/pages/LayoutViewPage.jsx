@@ -10,7 +10,7 @@ import PlotChip from '../components/properties/PlotChip'
 import LayoutGallery from '../components/properties/LayoutGallery'
 import PlotDetailModal from '../components/properties/PlotDetailModal'
 import VisitBookingModal from '../components/properties/VisitBookingModal'
-import { formatPricePerSqft } from '../data/mockData'
+import { formatPricePerSqft, lowestPrice } from '../data/mockData'
 import useSeo from '../seo/useSeo'
 
 export default function LayoutViewPage() {
@@ -26,7 +26,7 @@ export default function LayoutViewPage() {
   const cityName = city?.name?.trim()
   useSeo(layout && {
     title: `${layout.name}${cityName ? `, ${cityName}` : ''} — Plots for Sale | VCR Builders and Developers`,
-    description: `${(layout.description || layout.name).trim().replace(/\.?$/, '.')} Live plot map with sizes, facing, availability and price per sq ft. Book a site visit with VCR Builders and Developers.`,
+    description: `${(layout.description || layout.name).trim().replace(/\.?$/, '.')} Live plot map with sizes, facing and availability. Book a site visit with VCR Builders and Developers.`,
     path: `/properties/${slug}`,
   })
 
@@ -34,7 +34,7 @@ export default function LayoutViewPage() {
   const stats = useMemo(() => {
     if (!plots.length) return { total: 0, available: 0, minPrice: 0 }
     const available = plots.filter(p => p.status === 'available').length
-    const minPrice = Math.min(...plots.map(p => p.pricePerSqft))
+    const minPrice = lowestPrice(plots.map(p => p.pricePerSqft))
     return { total: plots.length, available, minPrice }
   }, [plots])
 
