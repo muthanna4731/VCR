@@ -267,7 +267,7 @@ ${projectsHtml(PROJECTS)}
 <li>Gated community living — every project is a secure, gated layout.</li>
 <li>100% Vastu-compliant plots.</li>
 <li>Clear titles and complete paperwork: sale agreement, title deed, encumbrance certificate, layout approval, Khata assistance (<a href="/paperwork">details</a>).</li>
-<li>Live plot maps online: see plot size, facing, availability and price before you visit (<a href="/properties">browse properties</a>).</li>
+<li>Live plot maps online: see plot size, facing and availability before you visit (<a href="/properties">browse properties</a>).</li>
 <li>Build your house, buy your land — VCR has built 25+ independent homes and can build yours.</li>
 </ul>
 <h2>Buying land near Mysuru?</h2>
@@ -278,7 +278,7 @@ ${projectsHtml(PROJECTS)}
 pages.push({
   path: '/properties',
   body: `<h1>Plots for sale near Mysuru — VCR properties</h1>
-<p>Premium plots across the Mysuru region — Vastu-compliant, gated communities. Each layout has a live plot map showing plot size, facing, availability and price per sq ft.</p>
+<p>Premium plots across the Mysuru region — Vastu-compliant, gated communities. Each layout has a live plot map showing plot size, facing and availability.</p>
 <h2>Selling now</h2>
 <ul>${LAYOUTS.map(l => `<li><a href="/properties/${l.slug}"><strong>${esc(l.name)}</strong></a> — ${esc(l.location)}. ${esc(l.summary)} ${esc(layoutFacts(l))}</li>`).join('')}</ul>
 <h2>Upcoming and ongoing</h2>
@@ -564,7 +564,7 @@ await write('llms.txt', `# ${BUSINESS.name}
 - Founder & Managing Director: ${BUSINESS.founder.name} (${BUSINESS.founder.affiliations.join('; ')})
 - Areas served: ${BUSINESS.areaServed.join(', ')}
 - What VCR offers: ${BUSINESS.services.join(', ')}
-- Every layout is gated and Vastu-compliant; live plot maps with size, facing, availability and price are on the website.
+- Every layout is gated and Vastu-compliant; live plot maps with size, facing and availability are on the website.
 
 ## Projects
 

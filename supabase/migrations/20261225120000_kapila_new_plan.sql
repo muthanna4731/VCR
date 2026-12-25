@@ -60,12 +60,8 @@ begin
   update public.documents set layout_id = v_archive
   where layout_id = v_layout and plot_id in (select id from public.plots where layout_id = v_archive);
 
-  create temp table new_plan (
-    plot_number text, dimensions text, dimension_sqft int, facing text, status text,
-    corner_plot boolean, road_width text, coordinates jsonb, label_position jsonb
-  ) on commit drop;
-
-  insert into new_plan values
+  with new_plan (plot_number, dimensions, dimension_sqft, facing, status, corner_plot, road_width, coordinates, label_position) as (
+    values
     ('1', '90x69.5', 6262, 'North-East', 'available', true, '50', '[{"x":66.29,"y":26.95},{"x":63.37,"y":27.77},{"x":59.46,"y":31.06},{"x":59.49,"y":31.42},{"x":66.29,"y":31.14}]'::jsonb, '{"x":63.7,"y":29.62}'::jsonb),
     ('2', '55x104', 5717, 'East', 'available', false, '50', '[{"x":66.29,"y":33.71},{"x":66.29,"y":31.14},{"x":59.49,"y":31.42},{"x":59.69,"y":33.98}]'::jsonb, '{"x":62.94,"y":32.55}'::jsonb),
     ('3', '55.5x104.5', 5717, 'East', 'available', false, '50', '[{"x":66.74,"y":36.28},{"x":66.29,"y":33.71},{"x":59.69,"y":33.98},{"x":59.9,"y":36.55}]'::jsonb, '{"x":63.16,"y":35.14}'::jsonb),
@@ -100,17 +96,17 @@ begin
     ('32', '73x52', 3842, 'East', 'available', false, '30', '[{"x":73.23,"y":80.22},{"x":76.52,"y":79.99},{"x":75.99,"y":76.61},{"x":72.65,"y":76.85}]'::jsonb, '{"x":74.6,"y":78.41}'::jsonb),
     ('33', '74.5x51', 3847, 'East', 'available', false, '30', '[{"x":73.81,"y":83.66},{"x":77.04,"y":83.43},{"x":76.52,"y":79.99},{"x":73.23,"y":80.22}]'::jsonb, '{"x":75.15,"y":81.82}'::jsonb),
     ('34', '79.5x49.5', 3965, 'East', 'available', false, '30', '[{"x":74.31,"y":87.34},{"x":77.4,"y":87.12},{"x":77.04,"y":83.43},{"x":73.81,"y":83.66}]'::jsonb, '{"x":75.64,"y":85.37}'::jsonb),
-    ('35', '82x47', 3938, 'East', 'available', false, '30', '[{"x":77.4,"y":87.12},{"x":74.31,"y":87.34},{"x":74.84,"y":91.2},{"x":77.76,"y":90.84}]'::jsonb, '{"x":76.06,"y":89.11}'::jsonb);
-
-  insert into public.plots
-    (layout_id, plot_number, dimensions, dimension_sqft, facing, status, price_per_sqft, total_price, corner_plot, road_width)
-  select v_layout, plot_number, dimensions, dimension_sqft, facing, status, 0, 0, corner_plot, road_width
-  from new_plan;
-
+    ('35', '82x47', 3938, 'East', 'available', false, '30', '[{"x":77.4,"y":87.12},{"x":74.31,"y":87.34},{"x":74.84,"y":91.2},{"x":77.76,"y":90.84}]'::jsonb, '{"x":76.06,"y":89.11}'::jsonb)
+  ), added as (
+    insert into public.plots
+      (layout_id, plot_number, dimensions, dimension_sqft, facing, status, price_per_sqft, total_price, corner_plot, road_width)
+    select v_layout, plot_number, dimensions, dimension_sqft, facing, status, 0, 0, corner_plot, road_width
+    from new_plan
+    returning id, plot_number
+  )
   insert into public.plot_overlays (plot_id, layout_id, coordinates, label_position)
-  select p.id, v_layout, n.coordinates, n.label_position
-  from new_plan n
-  join public.plots p on p.layout_id = v_layout and p.plot_number = n.plot_number;
+  select a.id, v_layout, n.coordinates, n.label_position
+  from added a join new_plan n using (plot_number);
 
   update public.site_layouts
   set name = 'Kapila Weekend Villa',

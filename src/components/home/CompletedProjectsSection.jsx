@@ -44,9 +44,9 @@ export default function CompletedProjectsSection() {
             </div>
             <div className="services-item-num"></div>
             <div className="services-item-text">
-              <h3>A piece of land in a land of peace. A gated community featuring managed farm lands.</h3>
+              <h3>A piece of land in a land of peace. A gated riverside community of weekend villa plots.</h3>
             </div>
-            <div className="services-item-more"><span>Kapilla Weekend Villa</span><ServiceArrowSvg /></div>
+            <div className="services-item-more"><span>Kapila Weekend Villa</span><ServiceArrowSvg /></div>
           </div>
         </Link>
         <Link

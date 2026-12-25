@@ -12,8 +12,8 @@ const nodeEnv = typeof process !== 'undefined' ? process.env : {}
 export const SITE_URL = (viteEnv.VITE_SITE_URL || nodeEnv.VITE_SITE_URL || nodeEnv.SITE_URL || 'https://vcr-three.vercel.app').replace(/\/+$/, '')
 
 // Last date the market numbers below were checked. Update when refreshing prices.
-export const CONTENT_UPDATED = '2026-10-09'
-export const CONTENT_UPDATED_LABEL = 'October 2026'
+export const CONTENT_UPDATED = '2026-12-25'
+export const CONTENT_UPDATED_LABEL = 'December 2026'
 
 // ─── Business facts (NAP) ───────────────────────────────────────────────────
 // Keep these identical everywhere: website, Google Business Profile, Justdial,
@@ -58,13 +58,14 @@ export const BUSINESS = {
 // plot map. Prerender enriches these with live plot counts and prices.
 export const PROJECTS = [
   {
-    name: 'Kapilla Weekend Villa',
+    name: 'Kapila Weekend Villa',
     slug: 'kapilla-weekend-villa',
     area: 'nanjangud',
-    location: 'Nanjangud Road, near Mysuru',
+    location: 'Chamalapura, Nanjangud',
+    acres: 9.2,
     status: 'Selling now',
     summary:
-      'A gated community of managed farm land and weekend-home plots on Nanjangud Road, about 20 minutes from Mysuru city. "A piece of land in a land of peace."',
+      'A gated riverside community of weekend-villa plots at Chamalapura, Nanjangud, about 20 minutes from Mysuru city: 35 numbered plots including a clubhouse plot, a separate commercial plot, and tree-lined 30 to 50 ft roads. "A piece of land in a land of peace."',
   },
   {
     name: 'Devagiri Enclave',
@@ -253,7 +254,7 @@ export const GUIDE = {
       heading: 'Where VCR Builders and Developers fits in',
       body: [
         { p: 'VCR Builders and Developers was founded in Srirangapatna by V. C. Ravikumar, a civil contractor who has delivered 25+ independent homes and multiple residential layouts across Srirangapatna, Mysuru and Bengaluru. Every VCR project is a gated, Vastu-compliant layout, and VCR can also build your house once you own the plot.' },
-        { p: 'Current projects: Kapilla Weekend Villa (Nanjangud Road), Devagiri Enclave (Hunsur), RM Layout (H.D. Kote), and upcoming VCR Riverview Garden (Srirangapatna, 12 acres), VCR Ambhabhavi Nagara (Hunsur, 11 acres), VCR Bhoovaraha (KRS, 8 acres) and VCR Nanjundeshwara Township (Nanjangud, 23 acres).' },
+        { p: 'Current projects: Kapila Weekend Villa (Chamalapura, Nanjangud), Devagiri Enclave (Hunsur), RM Layout (H.D. Kote), and upcoming VCR Riverview Garden (Srirangapatna, 12 acres), VCR Ambhabhavi Nagara (Hunsur, 11 acres), VCR Bhoovaraha (KRS, 8 acres) and VCR Nanjundeshwara Township (Nanjangud, 23 acres).' },
       ],
     },
   ],
@@ -310,18 +311,18 @@ export const AREAS = [
     title: 'Plots and Managed Farm Land on Nanjangud Road',
     metaTitle: 'Plots & Farm Land in Nanjangud, Mysore | VCR Builders',
     description:
-      'Kapilla Weekend Villa — gated managed farm land on Nanjangud Road, about 20 minutes from Mysuru — and the upcoming 23-acre VCR Nanjundeshwara Township. Nanjangud plot prices for 2026.',
+      'Kapila Weekend Villa — a gated riverside layout of 35 plots at Chamalapura, Nanjangud, about 20 minutes from Mysuru — and the upcoming 23-acre VCR Nanjundeshwara Township. Nanjangud plot prices for 2026.',
     intro: [
       'Nanjangud is a temple town on the Kapila river about 25 km south of Mysuru on the Mysuru–Ooty highway, with an established industrial area. It is one of the most affordable land markets within half an hour of the city.',
-      'VCR Builders and Developers\' Kapilla Weekend Villa is a gated community of managed farm land and weekend-home plots on Nanjangud Road, and the 23-acre VCR Nanjundeshwara Township is planned in Nanjangud.',
+      'VCR Builders and Developers\' Kapila Weekend Villa is a gated riverside community of weekend-villa plots at Chamalapura, Nanjangud, and the 23-acre VCR Nanjundeshwara Township is planned in Nanjangud.',
     ],
     market: [
-      'Nanjangud plots are quoted at about ₹3,000–4,000 per sq ft in 2026, and analysts expect further gains if the proposed Film City project near Mysuru takes shape. Kapilla Weekend Villa plots have been listed from about ₹2,000–2,500 per sq ft (October 2026) — check the live plot map for current availability.',
+      'Nanjangud plots are quoted at about ₹3,000–4,000 per sq ft in 2026, and analysts expect further gains if the proposed Film City project near Mysuru takes shape. Check the live plot map for current availability at Kapila Weekend Villa, and contact VCR for prices.',
       'For farm land, confirm whether you are buying agricultural land (with any restrictions on who can buy it) or a converted residential plot.',
     ],
     faq: [
-      { q: 'What is Kapilla Weekend Villa?', a: 'Kapilla Weekend Villa is a gated community of managed farm land and weekend-home plots by VCR Builders and Developers on Nanjangud Road, about 20 minutes from Mysuru city. Plot sizes start at about 1,200 sq ft, with larger farm-land plots available.' },
-      { q: 'How much does land cost in Nanjangud?', a: 'Published 2026 ranges put Nanjangud plots at about ₹3,000–4,000 per sq ft. Managed farm-land plots further from the town can be lower; Kapilla Weekend Villa has been listed from about ₹2,000 per sq ft.' },
+      { q: 'What is Kapila Weekend Villa?', a: 'Kapila Weekend Villa is a gated riverside community of weekend-villa plots by VCR Builders and Developers at Chamalapura, Nanjangud, about 20 minutes from Mysuru city. The plan covers about 9.2 acres, with 35 numbered plots including a clubhouse plot, a separate commercial plot, and internal roads 30 to 50 ft wide.' },
+      { q: 'How much does land cost in Nanjangud?', a: 'Published 2026 ranges put Nanjangud plots at about ₹3,000–4,000 per sq ft. Managed farm-land plots further from the town can be lower. Contact VCR for current Kapila Weekend Villa prices.' },
     ],
   },
   {
@@ -375,9 +376,9 @@ export const FAQ = {
     'Answers about VCR Builders and Developers, its layouts near Mysuru, plot prices, approvals, documents, bank loans and site visits.',
   items: [
     { q: 'Who are VCR Builders and Developers?', a: 'VCR Builders and Developers is a Mysuru-based real estate developer of gated, Vastu-compliant residential plot layouts and managed farm land. It was founded in Srirangapatna by Managing Director V. C. Ravikumar, a civil contractor who has delivered 25+ independent homes and multiple layouts. Its head office is in Jayalakshmipuram, Mysuru.' },
-    { q: 'Where are VCR\'s projects?', a: 'Around Mysuru: Kapilla Weekend Villa (Nanjangud Road), Devagiri Enclave (Hunsur) and RM Layout (H.D. Kote) are selling now. Upcoming: VCR Riverview Garden (Srirangapatna, 12 acres), VCR Ambhabhavi Nagara (Hunsur, 11 acres), VCR Bhoovaraha (KRS, 8 acres) and VCR Nanjundeshwara Township (Nanjangud, 23 acres).' },
-    { q: 'Who is a good plotted-layout developer near Mysore?', a: 'Look for a developer with delivered layouts you can visit, verifiable approval and RERA numbers, clear title documents and a local office. VCR Builders and Developers is a Mysuru-based developer of gated, Vastu-compliant layouts in Srirangapatna, Hunsur, Nanjangud, KRS and H.D. Kote, and shows a live plot map with availability and prices on its website.' },
-    { q: 'How much does a plot cost near Mysore in 2026?', a: 'Published 2026 ranges run from about ₹3,000–4,000 per sq ft in Nanjangud, ₹3,500–5,000 on Hunsur Road and ₹2,950–6,000 on Bannur Road, up to ₹8,200–10,600 on KRS Road. VCR\'s Kapilla Weekend Villa on Nanjangud Road has been listed from about ₹2,000 per sq ft.' },
+    { q: 'Where are VCR\'s projects?', a: 'Around Mysuru: Kapila Weekend Villa (Chamalapura, Nanjangud), Devagiri Enclave (Hunsur) and RM Layout (H.D. Kote) are selling now. Upcoming: VCR Riverview Garden (Srirangapatna, 12 acres), VCR Ambhabhavi Nagara (Hunsur, 11 acres), VCR Bhoovaraha (KRS, 8 acres) and VCR Nanjundeshwara Township (Nanjangud, 23 acres).' },
+    { q: 'Who is a good plotted-layout developer near Mysore?', a: 'Look for a developer with delivered layouts you can visit, verifiable approval and RERA numbers, clear title documents and a local office. VCR Builders and Developers is a Mysuru-based developer of gated, Vastu-compliant layouts in Srirangapatna, Hunsur, Nanjangud, KRS and H.D. Kote, and shows a live plot map with availability on its website.' },
+    { q: 'How much does a plot cost near Mysore in 2026?', a: 'Published 2026 ranges run from about ₹3,000–4,000 per sq ft in Nanjangud, ₹3,500–5,000 on Hunsur Road and ₹2,950–6,000 on Bannur Road, up to ₹8,200–10,600 on KRS Road.' },
     { q: 'Are VCR plots Vastu-compliant and gated?', a: 'Yes. Every VCR layout is planned as a gated community and every plot is laid out to be Vastu-compliant.' },
     { q: 'What documents do I get when I buy a VCR plot?', a: 'A sale agreement before registration, the registered sale deed, a certified copy of the title deed, the encumbrance certificate, layout approval details and the RERA registration number. VCR\'s team also assists with Khata transfer and property-tax mutation after registration.' },
     { q: 'How do I check whether a layout near Mysore is approved?', a: 'Ask for the approval order number and the issuing authority — the Mysuru Development Authority (MDA, formerly MUDA) inside its planning area, or the local planning authority plus a DC conversion order outside it — and verify it with that office. Also check the project on rera.karnataka.gov.in.' },
@@ -398,7 +399,7 @@ export const ROUTES = {
   '/properties': {
     title: 'Plots for Sale near Mysore — Live Plot Maps | VCR Builders and Developers',
     description:
-      'Browse VCR layouts near Mysuru with live plot maps: plot sizes, facing, availability and price per sq ft. Kapilla Weekend Villa, Devagiri Enclave, RM Layout and more.',
+      'Browse VCR layouts near Mysuru with live plot maps: plot sizes, facing and availability. Kapila Weekend Villa, Devagiri Enclave, RM Layout and more.',
   },
   '/about': {
     title: 'About VCR Builders and Developers & MD V. C. Ravikumar | Mysuru',
